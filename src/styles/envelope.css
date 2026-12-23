@@ -1,0 +1,486 @@
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8rem;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(11, 76, 194, 0.45), transparent 52%),
+    radial-gradient(circle at 80% 78%, rgba(8, 122, 107, 0.48), transparent 52%),
+    linear-gradient(155deg, #041029 0%, #06183b 48%, #03302a 100%);
+  perspective: 1600px;
+  overflow: hidden;
+}
+
+.opening-subtitle {
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--gold-light);
+  opacity: 0.9;
+}
+
+.opening h1 {
+  font-size: clamp(1.9rem, 5.5vw, 3.1rem);
+  margin: 0.25rem 0 0;
+}
+
+.gatefold-stage {
+  position: relative;
+  width: min(86vw, 390px);
+  aspect-ratio: 3 / 4;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.card-floor-shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -24px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.gatefold-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  border-radius: 18px;
+  box-shadow:
+    0 34px 70px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(212, 175, 55, 0.55);
+}
+
+.card-thickness-bottom {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -7px;
+  height: 14px;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #9d7522 0%, #f0d078 50%, #7d5911 100%);
+  transform: translateZ(-8px) rotateX(90deg);
+  pointer-events: none;
+}
+
+.card-thickness-right {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: -7px;
+  width: 14px;
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, #9d7522 0%, #f0d078 50%, #7d5911 100%);
+  transform: translateZ(-8px) rotateY(90deg);
+  pointer-events: none;
+}
+
+.gatefold-interior {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top center, rgba(212, 175, 55, 0.18), transparent 62%),
+    linear-gradient(160deg, #0a2d72 0%, #06183b 52%, #043831 100%);
+  border: 2px solid var(--gold);
+  outline: 1px solid rgba(246, 225, 153, 0.45);
+  outline-offset: -10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.4rem;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.45);
+  color: inherit;
+  font: inherit;
+}
+
+.gatefold-interior.is-clickable {
+  cursor: pointer;
+  z-index: 6;
+  box-shadow:
+    0 0 36px rgba(212, 175, 55, 0.35),
+    inset 0 0 42px rgba(0, 0, 0, 0.35);
+}
+
+.card-tap-badge {
+  margin-top: 0.75rem;
+  padding: 0.36rem 0.95rem;
+  border-radius: 99px;
+  background: var(--gold-gradient);
+  color: var(--ink-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.interior-shadow-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(2, 10, 26, 0.45), rgba(2, 10, 26, 0.92));
+  pointer-events: none;
+  z-index: 3;
+}
+
+.gatefold-interior-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.88;
+  margin-top: 0.25rem;
+}
+
+.gatefold-interior-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 6.5vw, 2.7rem);
+  font-style: italic;
+  margin: 0.35rem 0;
+  color: var(--pearl);
+}
+
+.gatefold-interior-date {
+  font-size: 0.88rem;
+  color: var(--cream-soft);
+  letter-spacing: 0.08em;
+}
+
+/* Double-sided 3D Doors */
+.gatefold-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  z-index: 4;
+}
+
+.gatefold-door-left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.gatefold-door-right {
+  right: 0;
+  transform-origin: right center;
+}
+
+.door-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: 1.5px solid var(--gold);
+  overflow: hidden;
+}
+
+.door-front-left {
+  border-radius: 18px 0 0 18px;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 40%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(145deg, #1055d4 0%, #09358c 58%, #041945 100%);
+  box-shadow:
+    inset -4px 0 14px rgba(0, 0, 0, 0.55),
+    inset 2px 2px 10px rgba(255, 255, 255, 0.14),
+    inset 0 0 28px rgba(212, 175, 55, 0.16);
+}
+
+.door-front-right {
+  border-radius: 0 18px 18px 0;
+  background:
+    linear-gradient(235deg, rgba(255, 255, 255, 0.14) 0%, transparent 40%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(215deg, #0b9684 0%, #06574c 58%, #032d28 100%);
+  box-shadow:
+    inset 4px 0 14px rgba(0, 0, 0, 0.55),
+    inset -2px 2px 10px rgba(255, 255, 255, 0.14),
+    inset 0 0 28px rgba(212, 175, 55, 0.16);
+}
+
+.door-front::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  pointer-events: none;
+}
+
+.door-front-left::after {
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+}
+
+.door-front-right::after {
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+}
+
+/* Inner Gold-Lined Door Back */
+.door-back {
+  transform: rotateY(180deg);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(212, 175, 55, 0.08) 0px,
+      rgba(212, 175, 55, 0.08) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    linear-gradient(160deg, #061b40 0%, #04332d 100%);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.65);
+}
+
+.door-back-left {
+  border-radius: 0 18px 18px 0;
+}
+
+.door-back-right {
+  border-radius: 18px 0 0 18px;
+}
+
+.door-back::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(246, 225, 153, 0.45);
+}
+
+/* Door Thickness Edge */
+.door-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #99721e, #f6e199, #99721e);
+}
+
+.door-edge-right {
+  right: 0;
+  transform: rotateY(90deg);
+  transform-origin: right center;
+}
+
+.door-edge-left {
+  left: 0;
+  transform: rotateY(-90deg);
+  transform-origin: left center;
+}
+
+/* Gold Hinge Pins */
+.door-hinge {
+  position: absolute;
+  width: 8px;
+  height: 26px;
+  border-radius: 4px;
+  background: var(--gold-gradient);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  z-index: 3;
+}
+
+.door-front-left .door-hinge {
+  left: 2px;
+}
+
+.door-front-right .door-hinge {
+  right: 2px;
+}
+
+.door-hinge-top {
+  top: 22%;
+}
+
+.door-hinge-bottom {
+  bottom: 22%;
+}
+
+/* Draggable Ribbon Assembly, Satin Bow & Centered AA Seal */
+.ribbon-assembly {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 92px);
+  height: 184px;
+  z-index: 6;
+  transform: translateZ(17px);
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+}
+
+.ribbon-assembly.is-draggable {
+  cursor: grab;
+}
+
+.ribbon-assembly.is-draggable:active {
+  cursor: grabbing;
+}
+
+.gatefold-ribbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  border-radius: 3px;
+  border-top: 1px solid rgba(255, 245, 200, 0.7);
+  border-bottom: 1px solid rgba(120, 82, 12, 0.85);
+  background: linear-gradient(
+    90deg,
+    #7f580e 0%,
+    #d9ad3c 6%,
+    #faeaab 25%,
+    #d9ad3c 50%,
+    #faeaab 75%,
+    #d9ad3c 94%,
+    #7f580e 100%
+  );
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.62),
+    inset 0 2px 4px rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+.satin-bow-svg {
+  position: absolute;
+  width: min(82%, 315px);
+  height: auto;
+  top: 50%;
+  transform: translateY(-48%);
+  pointer-events: none;
+}
+
+.wax-seal-btn {
+  position: relative;
+  width: clamp(62px, 19vw, 78px);
+  height: clamp(62px, 19vw, 78px);
+  border-radius: 50%;
+  border: 2px solid #f7e49c;
+  background: radial-gradient(circle at 30% 28%, #fff1b8 0%, #dbb140 44%, #9c6e16 82%, #6e4a0b 100%);
+  cursor: grab;
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.65),
+    inset 0 2px 5px rgba(255, 255, 255, 0.75),
+    inset 0 -4px 7px rgba(72, 46, 4, 0.65);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wax-seal-inner {
+  width: 77%;
+  height: 77%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(112, 74, 12, 0.55);
+  box-shadow:
+    inset 0 2px 6px rgba(80, 52, 6, 0.45),
+    0 1px 2px rgba(255, 245, 200, 0.65);
+  display: grid;
+  place-items: center;
+  color: #3e2806;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.25rem, 4.5vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 rgba(255, 242, 188, 0.75);
+}
+
+@media (max-width: 480px) {
+  .opening {
+    padding: 1rem;
+    gap: 1.35rem;
+  }
+
+  .gatefold-interior {
+    padding: 1.35rem 1rem;
+  }
+
+  .gatefold-ribbon {
+    height: 18px;
+  }
+}
+
+.wax-seal-btn:hover:not(:disabled) {
+  transform: scale(1.06);
+  box-shadow:
+    0 16px 34px rgba(212, 175, 55, 0.45),
+    inset 0 2px 5px rgba(255, 255, 255, 0.8);
+}
+
+.wax-seal-btn:disabled {
+  cursor: default;
+}
+
+.btn-ribbon-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.85rem;
+  border-radius: 99px;
+  border: 2px solid #e2bc63;
+  outline: 1px solid rgba(255, 248, 232, 0.7);
+  outline-offset: -5px;
+  background: linear-gradient(155deg, #fff8ee 0%, #f5e6d2 100%);
+  color: #16224e;
+  font: 600 0.96rem/1 'Cormorant Garamond', serif;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow:
+    0 6px 0 #b88c32,
+    0 16px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-ribbon-pill:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-ribbon-pill:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.opening-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.opening-actions .btn {
+  margin-top: 0;
+}
+
+.opening-hint {
+  font-size: 0.82rem;
+  color: var(--cream-soft);
+  opacity: 0.78;
+}
